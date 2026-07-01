@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlashDB KVDB Viewer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1 class="logo">
+                <span class="logo-icon">&#9889;</span> FlashDB Viewer
+            </h1>
+            <div class="path-bar">
+                <input type="text" id="dbPath" placeholder="DB file or directory path..." />
+                <button id="btnLoad" class="btn btn-primary">Load</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <div class="filter-group">
+                    <label for="searchKey">Search Key:</label>
+                    <input type="text" id="searchKey" placeholder="Filter by key name..." />
+                </div>
+                <div class="filter-group">
+                    <label for="filterSector">Sector:</label>
+                    <select id="filterSector">
+                        <option value="ALL">All Sectors</option>
+                        <option value="EMPTY">EMPTY</option>
+                        <option value="USING">USING</option>
+                        <option value="FULL">FULL</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filterKV">KV Status:</label>
+                    <select id="filterKV">
+                        <option value="ALL">All</option>
+                        <option value="WRITTEN">WRITTEN</option>
+                        <option value="DELETED">DELETED</option>
+                    </select>
+                </div>
+            </div>
+            <div class="toolbar-right">
+                <button id="btnExpandAll" class="btn btn-sm">Expand All</button>
+                <button id="btnCollapseAll" class="btn btn-sm">Collapse All</button>
+                <button id="btnExport" class="btn btn-primary btn-sm">Export JSON</button>
+            </div>
+        </div>
+
+        <!-- Overview -->
+        <div class="overview" id="overview">
+            <div class="stat-card">
+                <div class="stat-value" id="statSectors">-</div>
+                <div class="stat-label">Sectors</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statWithData">-</div>
+                <div class="stat-label">With Data</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statKVEntries">-</div>
+                <div class="stat-label">KV Entries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statKeys">-</div>
+                <div class="stat-label">Unique Keys</div>
+            </div>
+        </div>
+
+        <!-- Loading / Error -->
+        <div class="message-area" id="messageArea"></div>
+
+        <!-- Sector List -->
+        <div class="sector-list" id="sectorList"></div>
+    </main>
+
+    <footer class="footer">
+        FlashDB KVDB Viewer &mdash; Powered by <a href="https://github.com/armink/FlashDB" target="_blank">armink/FlashDB</a>
+    </footer>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
